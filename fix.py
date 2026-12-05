@@ -1,4 +1,3 @@
-python
 import glob
 for f in glob.glob('**/Dockerfile*', recursive=True):
     t = open(f).read()
