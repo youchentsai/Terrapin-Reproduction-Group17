@@ -6,7 +6,7 @@ ARG PASSWORD=secret
 
 FROM debian:bullseye AS openssh-builder
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN sed -i -e "s|deb.debian.org|archive.debian.org|g" -e "s|security.debian.org|archive.debian.org|g" -e "/bullseye-updates/d" /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update && apt-get install -y --no-install-recommends \
     build-essential \
     ca-certificates \
     curl \
@@ -26,7 +26,7 @@ RUN ./configure --prefix /install && \
 # Common base image for client and server image.
 FROM debian:bullseye AS openssh-base
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN sed -i -e "s|deb.debian.org|archive.debian.org|g" -e "s|security.debian.org|archive.debian.org|g" -e "/bullseye-updates/d" /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update && apt-get install -y --no-install-recommends \
     libssl-dev \
     zlib1g-dev \
     && rm -rf /var/lib/apt/lists/*

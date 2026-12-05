@@ -6,7 +6,7 @@ ARG PASSWORD=secret
 
 FROM debian:bullseye AS libssh-builder
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN sed -i -e "s|deb.debian.org|archive.debian.org|g" -e "s|security.debian.org|archive.debian.org|g" -e "/bullseye-updates/d" /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update && apt-get install -y --no-install-recommends \
     build-essential \
     cmake \
     ca-certificates \
@@ -40,7 +40,7 @@ RUN cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/install .. && \
 
 FROM debian:bullseye AS libssh-server
 ARG VERSION
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN sed -i -e "s|deb.debian.org|archive.debian.org|g" -e "s|security.debian.org|archive.debian.org|g" -e "/bullseye-updates/d" /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update && apt-get install -y --no-install-recommends \
   libssl-dev \
   zlib1g-dev \
   && rm -rf /var/lib/apt/lists/*
@@ -60,7 +60,7 @@ EXPOSE 22
 FROM debian:bullseye AS libssh-client
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN sed -i -e "s|deb.debian.org|archive.debian.org|g" -e "s|security.debian.org|archive.debian.org|g" -e "/bullseye-updates/d" /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update && apt-get install -y --no-install-recommends \
   libssl-dev \
   zlib1g-dev \
   && rm -rf /var/lib/apt/lists/*

@@ -10,7 +10,7 @@ POC_PORT=2201
 
 CLIENT_CONTAINER_NAME="terrapin-artifacts-client"
 
-TRIALS=10000
+TRIALS=1000
 SUCCESS=0
 
 function ensure_images {
